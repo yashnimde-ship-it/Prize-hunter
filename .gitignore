@@ -1,0 +1,27 @@
+# Secrets — never commit real API keys (.env.example is the template)
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Node / frontend build
+node_modules/
+dist/
+
+# Generated run output
+ideation system/web_runs/
+ideation system/output/
+ideation system/output_*/
+*.sqlite
+*.db
+
+# Local tool settings
+.claude/
+.vscode/
+.idea/
+.DS_Store

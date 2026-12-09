@@ -1,0 +1,11 @@
+Application Processing: Zero-Serialization Data Pipelines
+
+This problem focuses on removing CPU overhead caused by converting data formats back and forth across a backend stack.
+
+Zero-Copy Binary API Gateway
+
+The Problem: Microservices waste up to 30-40% of their CPU cycles simply parsing massive JSON strings back and forth into language objects. When processing millions of API payloads, standard JSON serialization (JSON.stringify/parse) completely starves the CPU.
+
+The Goal: Build an API gateway and microservice middleware that entirely replaces JSON with flat binary transport layers like Protocol Buffers (gRPC) or Apache Arrow.
+
+Key Feature: Create a benchmark dashboard that compares standard JSON payload parsing times against your binary pipeline, tracking CPU Core Utilization (%) and Throughput (Requests/Sec) under heavy load.

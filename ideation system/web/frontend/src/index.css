@@ -1,0 +1,178 @@
+@import "tailwindcss";
+
+/* Design tokens. The reference screenshot is a light, low-chrome canvas with a
+   single elevated input; dark mode mirrors the same roles rather than inverting
+   colours ad hoc. */
+@theme {
+  --color-canvas: #ffffff;
+  --color-surface: #f7f7f8;
+  --color-elevated: #ffffff;
+  --color-line: #e5e5e7;
+  --color-ink: #0d0d0d;
+  --color-muted: #8f8f92;
+  --color-accent: #2f6fed;
+  --color-good: #1a7f37;
+  --color-warn: #9a6700;
+  --color-bad: #d1242f;
+
+  --font-sans: "Söhne", ui-sans-serif, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: "Cascadia Code", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+  html.dark {
+    color-scheme: dark;
+    --color-canvas: #191a1d;
+    --color-surface: #212327;
+    --color-elevated: #26282d;
+    --color-line: #34363c;
+    --color-ink: #ececf1;
+    --color-muted: #9a9ba1;
+    --color-accent: #6a9bff;
+    --color-good: #3fb950;
+    --color-warn: #d29922;
+    --color-bad: #f85149;
+  }
+  body {
+    background: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection {
+    background: color-mix(in srgb, var(--color-accent) 22%, transparent);
+  }
+}
+
+/* Slim scrollbars so the log and report panes don't fight the minimal look. */
+@layer utilities {
+  .scroll-slim::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  .scroll-slim::-webkit-scrollbar-thumb {
+    background: var(--color-line);
+    border-radius: 999px;
+    border: 3px solid transparent;
+    background-clip: content-box;
+  }
+  .scroll-slim::-webkit-scrollbar-track {
+    background: transparent;
+  }
+}
+
+/* Markdown rendered by react-markdown — styled here rather than inline so the
+   report panes stay declarative. */
+.prose-report {
+  font-size: 15px;
+  line-height: 1.65;
+}
+.prose-report h1 {
+  font-size: 1.7rem;
+  font-weight: 650;
+  margin: 0.2em 0 0.6em;
+  letter-spacing: -0.01em;
+}
+.prose-report h2 {
+  font-size: 1.2rem;
+  font-weight: 620;
+  margin: 1.9em 0 0.6em;
+  padding-bottom: 0.35em;
+  border-bottom: 1px solid var(--color-line);
+}
+.prose-report h3 {
+  font-size: 1.02rem;
+  font-weight: 620;
+  margin: 1.5em 0 0.45em;
+}
+.prose-report p {
+  margin: 0.75em 0;
+}
+.prose-report ul,
+.prose-report ol {
+  margin: 0.7em 0;
+  padding-left: 1.4em;
+}
+.prose-report ul {
+  list-style: disc;
+}
+.prose-report ol {
+  list-style: decimal;
+}
+.prose-report li {
+  margin: 0.3em 0;
+}
+.prose-report code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  padding: 0.1em 0.38em;
+  border-radius: 5px;
+}
+.prose-report pre {
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: 12px;
+  padding: 14px 16px;
+  overflow-x: auto;
+  margin: 1em 0;
+}
+.prose-report pre code {
+  background: none;
+  border: 0;
+  padding: 0;
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+.prose-report table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 1.1em 0;
+  font-size: 13.5px;
+  display: block;
+  overflow-x: auto;
+}
+.prose-report th,
+.prose-report td {
+  border: 1px solid var(--color-line);
+  padding: 8px 11px;
+  text-align: left;
+  vertical-align: top;
+}
+.prose-report th {
+  background: var(--color-surface);
+  font-weight: 600;
+}
+.prose-report blockquote {
+  border-left: 3px solid var(--color-warn);
+  padding: 0.3em 0 0.3em 14px;
+  margin: 1em 0;
+  color: var(--color-muted);
+}
+.prose-report hr {
+  border: 0;
+  border-top: 1px solid var(--color-line);
+  margin: 2em 0;
+}
+.prose-report a {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.prose-report details {
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: 12px;
+  padding: 11px 15px;
+  margin: 0.7em 0;
+}
+.prose-report summary {
+  cursor: pointer;
+  color: var(--color-accent);
+  font-size: 14px;
+}
